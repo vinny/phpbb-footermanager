@@ -288,7 +288,6 @@ class listener implements EventSubscriberInterface
 
 		$this->template->assign_vars([
 			'S_VINNY_FOOTERMANAGER_ENABLED'	=> true,
-			'S_VINNY_FOOTERMANAGER_VISIBLE'	=> ($visible_columns_count > 0),
 			'VFM_TOTAL_VISIBLE_COLUMNS'		=> $visible_columns_count,
 			'S_VFM_CUSTOM_WIDTHS'			=> $has_custom_width,
 		]);
