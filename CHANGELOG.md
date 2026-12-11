@@ -6,7 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-10-23
+## [1.0.1] - 2026-12-11
+
+### Added
+- Automated GitHub Actions release workflow to package and publish releases on version bumps.
+
+### Fixed
+- Hide blocks whenever a user belongs to any selected group instead of skipping users with extra groups, and stopped caching user group memberships for an hour.
+- Prevented HTML entity decoding of column titles in the block form dropdown.
+- Added 255-character length validation for column titles before saving.
+- Added a v1.0.1 database migration to change `block_content` from `TEXT_UNI` to `MTEXT_UNI` for PostgreSQL compatibility with longer HTML blocks.
+
+### Changed
+- Renamed the ACP delete AJAX callback from `row_delete` to `vfm_row_delete` to avoid overriding phpBB's core callback.
+- Batched column and block reorder SQL updates into single `CASE` queries.
+- Removed the unused `S_VINNY_FOOTERMANAGER_VISIBLE` template variable.
+- Expanded single-line CSS rules and switched `else if` to `elseif` in `acp_controller.php`.
+- Linked the latest GitHub release in the README installation instructions.
+
+## [1.0.0] - 2026-11-20
 
 ### Added
 - Initial release of Footer Manager extension for phpBB.
@@ -26,5 +44,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Strict form keys and CSRF link hash verification for all ACP administrative actions.
 - Safe DOM handling in the ACP to prevent DOM-based XSS vulnerabilities.
 
-[Unreleased]: https://github.com/vinny/phpbb-footermanager/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/vinny/phpbb-footermanager/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/vinny/phpbb-footermanager/compare/1.0.0...v1.0.1
 [1.0.0]: https://github.com/vinny/phpbb-footermanager/releases/tag/1.0.0
