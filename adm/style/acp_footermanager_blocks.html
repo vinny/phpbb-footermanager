@@ -28,7 +28,7 @@
 					</a>
 					<a href="{{ col.U_ADD_BLOCK }}" title="{{ lang('FOOTER_ADD_BLOCK') }}"><i class="icon fa-plus-circle vfm-icon-add"></i></a>
 					<a href="{{ col.U_EDIT_COL }}" title="{{ lang('FOOTER_EDIT_COLUMN') }}"><i class="icon fa-pencil"></i></a>
-					<a href="{{ col.U_DELETE_COL }}" data-ajax="row_delete" title="{{ lang('FOOTER_DELETE_COLUMN') }}"><i class="icon fa-trash vfm-icon-delete"></i></a>
+					<a href="{{ col.U_DELETE_COL }}" data-ajax="vfm_row_delete" title="{{ lang('FOOTER_DELETE_COLUMN') }}"><i class="icon fa-trash vfm-icon-delete"></i></a>
 				</div>
 			</div>
 
@@ -49,7 +49,7 @@
 							{% endif %}
 						</a>
 						<a href="{{ block.U_EDIT }}" title="{{ lang('FOOTER_EDIT_BLOCK') }}"><i class="icon fa-pencil"></i></a>
-						<a href="{{ block.U_DELETE }}" data-ajax="row_delete" title="{{ lang('FOOTER_DELETE_BLOCK') }}"><i class="icon fa-trash vfm-icon-delete"></i></a>
+						<a href="{{ block.U_DELETE }}" data-ajax="vfm_row_delete" title="{{ lang('FOOTER_DELETE_BLOCK') }}"><i class="icon fa-trash vfm-icon-delete"></i></a>
 					</div>
 				</div>
 				{% else %}

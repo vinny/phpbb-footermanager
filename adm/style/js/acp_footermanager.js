@@ -20,7 +20,7 @@
 				}
 			});
 
-			phpbb.addAjaxCallback('row_delete', function(_res) {
+			phpbb.addAjaxCallback('vfm_row_delete', function(_res) {
 				var $target = $(this).closest('.vfm-block-card, .vfm-column-card, tr, li');
 				if ($target.length) {
 					var $list = $target.closest('.vfm-blocks-list');
