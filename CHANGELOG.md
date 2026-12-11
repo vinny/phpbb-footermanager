@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [1.0.1] - 2026-12-11
 
 ### Added
+- phpBB Customisation Database `version-check` metadata in `composer.json`.
 - Automated GitHub Actions release workflow to package and publish releases on version bumps.
 
 ### Fixed
@@ -21,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Renamed the ACP delete AJAX callback from `row_delete` to `vfm_row_delete` to avoid overriding phpBB's core callback.
 - Batched column and block reorder SQL updates into single `CASE` queries.
 - Removed the unused `S_VINNY_FOOTERMANAGER_VISIBLE` template variable.
-- Expanded single-line CSS rules and switched `else if` to `elseif` in `acp_controller.php`.
+- Expanded single-line CSS rules in ACP and frontend stylesheets.
 - Linked the latest GitHub release in the README installation instructions.
 
 ## [1.0.0] - 2026-11-20
