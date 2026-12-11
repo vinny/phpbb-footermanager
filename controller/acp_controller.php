@@ -363,6 +363,11 @@ class acp_controller
 					$column_title = utf8_encode_ucr($column_title);
 				}
 
+				if (utf8_strlen($column_title) > 255)
+				{
+					trigger_error($this->language->lang('COLUMN_NAME_TOO_LONG') . adm_back_link($this->u_action), E_USER_WARNING);
+				}
+
 				$save_data = [
 					'column_title'			=> $column_title,
 					'column_width'			=> $col_width,
