@@ -169,12 +169,9 @@ class listener implements EventSubscriberInterface
 		$is_anonymous = ($user_id <= 0 || (defined('ANONYMOUS') && $user_id === (int) ANONYMOUS) || $user_id === 1);
 
 		$user_groups = [];
-		$base_groups = [2, 3];
 
 		if ($has_group_restrictions)
 		{
-			$base_groups = $this->get_base_groups();
-
 			if ($is_anonymous || $is_bot)
 			{
 				$user_groups = ($primary_group > 0) ? [$primary_group] : [];
@@ -196,7 +193,7 @@ class listener implements EventSubscriberInterface
 			if ($has_group_restrictions && !empty($block['block_hide_groups']))
 			{
 				$hidden_groups = array_map('intval', explode(',', $block['block_hide_groups']));
-				if ($this->is_item_hidden($user_groups, $primary_group, $hidden_groups, $base_groups))
+				if ($this->is_item_hidden($user_groups, $primary_group, $hidden_groups))
 				{
 					continue;
 				}
@@ -355,7 +352,7 @@ class listener implements EventSubscriberInterface
 		$sql = 'SELECT group_id FROM ' . USER_GROUP_TABLE . '
 			WHERE user_id = ' . (int) $user_id . '
 				AND user_pending = 0';
-		$result = $this->db->sql_query($sql, 3600);
+		$result = $this->db->sql_query($sql);
 		while ($row = $this->db->sql_fetchrow($result))
 		{
 			$groups[] = (int) $row['group_id'];
@@ -376,83 +373,6 @@ class listener implements EventSubscriberInterface
 	 */
 	public function is_item_hidden(array $user_groups, $primary_group, array $hidden_groups, array $base_groups = [2, 3])
 	{
-		if (empty($hidden_groups) || empty($user_groups))
-		{
-			return false;
-		}
-
-		$primary_group = (int) $primary_group;
-
-		// User's primary group is in hidden_groups
-		if ($primary_group > 0 && in_array($primary_group, $hidden_groups, true))
-		{
-			// If primary group is a base group (e.g. REGISTERED), check if user has an unhidden secondary group
-			if (in_array($primary_group, $base_groups, true))
-			{
-				$secondary_groups = array_diff($user_groups, $base_groups);
-				$unhidden_secondary = array_diff($secondary_groups, $hidden_groups);
-
-				if (empty($unhidden_secondary))
-				{
-					return true;
-				}
-
-				return false;
-			}
-
-			// Primary group is a specific group (e.g. Administrators or Global Mods) and is marked hidden -> HIDE!
-			return true;
-		}
-
-		// User's primary group is a non-base specific group and is NOT in hidden_groups (e.g. Primary = Administrators) -> VISIBLE!
-		if ($primary_group > 0 && !in_array($primary_group, $base_groups, true))
-		{
-			return false;
-		}
-
-		// Fallback for primary group = base group or 0: check if all non-base user groups are hidden
-		$non_base_user_groups = array_diff($user_groups, $base_groups);
-		if (!empty($non_base_user_groups))
-		{
-			$unhidden_groups = array_diff($non_base_user_groups, $hidden_groups);
-			if (empty($unhidden_groups))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	/**
-	 * Get base registered group IDs (e.g. REGISTERED and REGISTERED_COPPA).
-	 *
-	 * @return array
-	 */
-	protected function get_base_groups()
-	{
-		$ids = ($this->cache !== null) ? $this->cache->get('_vinny_footermanager_reg_groups') : false;
-		if (is_array($ids))
-		{
-			return $ids;
-		}
-
-		$sql = 'SELECT group_id FROM ' . GROUPS_TABLE . "
-			WHERE group_name IN ('REGISTERED', 'REGISTERED_COPPA')";
-		$result = $this->db->sql_query($sql);
-		$ids = [];
-		while ($row = $this->db->sql_fetchrow($result))
-		{
-			$ids[] = (int) $row['group_id'];
-		}
-		$this->db->sql_freeresult($result);
-
-		$ids = !empty($ids) ? $ids : [2, 3];
-		if ($this->cache !== null)
-		{
-			$this->cache->put('_vinny_footermanager_reg_groups', $ids, 86400);
-		}
-
-		return $ids;
+		return !empty(array_intersect($user_groups, $hidden_groups));
 	}
 }

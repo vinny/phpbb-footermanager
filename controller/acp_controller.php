@@ -1022,6 +1022,5 @@ class acp_controller
 	protected function purge_footer_cache()
 	{
 		$this->cache->destroy('_vinny_footermanager_cache');
-		$this->cache->destroy('_vinny_footermanager_reg_groups');
 	}
 }
