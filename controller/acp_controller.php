@@ -633,7 +633,7 @@ class acp_controller
 			$col_index = 1;
 			foreach ($all_columns_list as $row)
 			{
-				$title_display = !empty($row['column_title']) ? html_entity_decode($row['column_title'], ENT_COMPAT, 'UTF-8') : $this->language->lang('FOOTER_COLUMNS') . ' #' . $col_index;
+				$title_display = !empty($row['column_title']) ? $row['column_title'] : $this->language->lang('FOOTER_COLUMNS') . ' #' . $col_index;
 				$this->template->assign_block_vars('column_options', [
 					'ID'       => (int) $row['column_id'],
 					'TITLE'    => $title_display,
