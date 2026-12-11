@@ -21,6 +21,12 @@
 		"display-name": "Footer Manager",
 		"soft-require": {
 			"phpbb/phpbb": ">=3.3.0,<3.4.0@dev"
+		},
+		"version-check": {
+			"host": "www.phpbb.com",
+			"directory": "/customise/db/extension/footer_manager",
+			"filename": "version_check",
+			"ssl": true
 		}
 	}
 }
