@@ -634,7 +634,7 @@ class acp_controller
 					$this->purge_footer_cache();
 					trigger_error($this->language->lang('FOOTER_BLOCK_SAVED') . adm_back_link($this->u_action));
 				}
-				else if ($submit)
+				elseif ($submit)
 				{
 					$sql = 'UPDATE ' . $this->blocks_table . ' SET ' . $this->db->sql_build_array('UPDATE', $block_data) . ' WHERE block_id = ' . (int) $block_id;
 					$this->db->sql_query($sql);
@@ -911,7 +911,7 @@ class acp_controller
 		{
 			$selected = !empty($selected) ? array_map('intval', explode(',', $selected)) : [];
 		}
-		else if (is_array($selected))
+		elseif (is_array($selected))
 		{
 			$selected = array_map('intval', $selected);
 		}
