@@ -29,7 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - Initial release of Footer Manager extension for phpBB.
-- Multi-column footer layout supporting between one and four responsive columns.
+- Multi-column footer layout supporting up to 8 responsive columns.
 - Custom footer block system with support for rich text, BBCode parsing, and raw HTML.
 - Per-block user group visibility settings to display or hide content from specific groups.
 - Drag-and-drop column and block reordering in the ACP powered by Sortable.js with real-time animated feedback icons (`fa-check` / `fa-times`) and asynchronous order saving without page reloads.
