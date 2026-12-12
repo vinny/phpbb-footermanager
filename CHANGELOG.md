@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [1.0.1] - 2026-12-11
 
 ### Added
+- Community translations for German (`de`) and Spanish (`es`).
 - phpBB Customisation Database `version-check` metadata in `composer.json`.
 - Automated GitHub Actions release workflow to package and publish releases on version bumps.
 
