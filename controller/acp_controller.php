@@ -240,7 +240,9 @@ class acp_controller
 
 			if (is_array($order_data))
 			{
-				$this->db->sql_transaction('begin');
+				$column_cases = [];
+				$order_cases = [];
+				$block_ids_to_update = [];
 
 				foreach ($order_data as $col_id => $block_ids)
 				{
@@ -256,20 +258,27 @@ class acp_controller
 						$b_id = (int) $b_id;
 						if ($b_id > 0)
 						{
-							$sql = 'UPDATE ' . $this->blocks_table . '
-								SET ' . $this->db->sql_build_array('UPDATE', [
-									'column_id'   => (int) $col_id,
-									'block_order' => (int) $order,
-								]) . '
-								WHERE block_id = ' . (int) $b_id;
-							$this->db->sql_query($sql);
+							$column_cases[$b_id] = 'WHEN ' . $b_id . ' THEN ' . $col_id;
+							$order_cases[$b_id] = 'WHEN ' . $b_id . ' THEN ' . $order;
+							$block_ids_to_update[$b_id] = $b_id;
 							$order += 10;
 						}
 					}
 				}
 
-				$this->db->sql_transaction('commit');
-				$this->purge_footer_cache();
+				if (!empty($block_ids_to_update))
+				{
+					$this->db->sql_transaction('begin');
+
+					$sql = 'UPDATE ' . $this->blocks_table . '
+						SET column_id = CASE block_id ' . implode(' ', $column_cases) . ' END,
+							block_order = CASE block_id ' . implode(' ', $order_cases) . ' END
+						WHERE ' . $this->db->sql_in_set('block_id', array_values($block_ids_to_update));
+					$this->db->sql_query($sql);
+
+					$this->db->sql_transaction('commit');
+					$this->purge_footer_cache();
+				}
 
 				$json_response = new \phpbb\json_response;
 				$json_response->send(['success' => true]);
@@ -293,7 +302,8 @@ class acp_controller
 
 			if (is_array($columns_order))
 			{
-				$this->db->sql_transaction('begin');
+				$order_cases = [];
+				$column_ids_to_update = [];
 
 				$order = 10;
 				foreach ($columns_order as $c_id)
@@ -301,18 +311,24 @@ class acp_controller
 					$c_id = (int) $c_id;
 					if ($c_id > 0)
 					{
-						$sql = 'UPDATE ' . $this->columns_table . '
-							SET ' . $this->db->sql_build_array('UPDATE', [
-								'column_order' => (int) $order,
-							]) . '
-							WHERE column_id = ' . (int) $c_id;
-						$this->db->sql_query($sql);
+						$order_cases[$c_id] = 'WHEN ' . $c_id . ' THEN ' . $order;
+						$column_ids_to_update[$c_id] = $c_id;
 						$order += 10;
 					}
 				}
 
-				$this->db->sql_transaction('commit');
-				$this->purge_footer_cache();
+				if (!empty($column_ids_to_update))
+				{
+					$this->db->sql_transaction('begin');
+
+					$sql = 'UPDATE ' . $this->columns_table . '
+						SET column_order = CASE column_id ' . implode(' ', $order_cases) . ' END
+						WHERE ' . $this->db->sql_in_set('column_id', array_values($column_ids_to_update));
+					$this->db->sql_query($sql);
+
+					$this->db->sql_transaction('commit');
+					$this->purge_footer_cache();
+				}
 
 				$json_response = new \phpbb\json_response;
 				$json_response->send(['success' => true]);
@@ -361,6 +377,11 @@ class acp_controller
 				if (function_exists('utf8_encode_ucr'))
 				{
 					$column_title = utf8_encode_ucr($column_title);
+				}
+
+				if (utf8_strlen($column_title) > 255)
+				{
+					trigger_error($this->language->lang('COLUMN_NAME_TOO_LONG') . adm_back_link($this->u_action), E_USER_WARNING);
 				}
 
 				$save_data = [
@@ -633,7 +654,7 @@ class acp_controller
 			$col_index = 1;
 			foreach ($all_columns_list as $row)
 			{
-				$title_display = !empty($row['column_title']) ? html_entity_decode($row['column_title'], ENT_COMPAT, 'UTF-8') : $this->language->lang('FOOTER_COLUMNS') . ' #' . $col_index;
+				$title_display = !empty($row['column_title']) ? $row['column_title'] : $this->language->lang('FOOTER_COLUMNS') . ' #' . $col_index;
 				$this->template->assign_block_vars('column_options', [
 					'ID'       => (int) $row['column_id'],
 					'TITLE'    => $title_display,
@@ -1022,6 +1043,5 @@ class acp_controller
 	protected function purge_footer_cache()
 	{
 		$this->cache->destroy('_vinny_footermanager_cache');
-		$this->cache->destroy('_vinny_footermanager_reg_groups');
 	}
 }

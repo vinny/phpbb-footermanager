@@ -17,9 +17,8 @@
 /.phpunit.cache export-ignore
 /.phpunit.result.cache export-ignore
 /.stylelintcache export-ignore
-/.eslintrc.json export-ignore
 /.stylelintrc.json export-ignore
-/eslint.config.js export-ignore
+/eslint.config.mjs export-ignore
 /stylelint.config.js export-ignore
 /phpunit.xml.dist export-ignore
 /README.md export-ignore

@@ -47,6 +47,7 @@ $lang = array_merge($lang, [
 	'FOOTER_COLUMN_SAVED'					=> 'Column saved.',
 	'FOOTER_COLUMN_DELETED'					=> 'Column deleted.',
 	'FOOTER_MAX_COLUMNS_REACHED'			=> 'You can create a maximum of 8 columns.',
+	'COLUMN_NAME_TOO_LONG'					=> 'The column title cannot be longer than 255 characters.',
 
 	// Blocks Management
 	'FOOTER_BLOCKS'							=> 'Blocks',

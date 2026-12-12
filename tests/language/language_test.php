@@ -42,27 +42,31 @@ class language_test extends \phpbb_test_case
 	public function test_translations_coverage()
 	{
 		$en_fm = $this->load_language_file('en', 'footermanager.php');
-		$pt_fm = $this->load_language_file('pt_br', 'footermanager.php');
-
-		foreach (array_keys($en_fm) as $key)
-		{
-			$this->assertArrayHasKey(
-				$key,
-				$pt_fm,
-				"Asserting that Portuguese translation contains key: {$key}"
-			);
-		}
-
 		$en_info = $this->load_language_file('en', 'info_acp_footermanager.php');
-		$pt_info = $this->load_language_file('pt_br', 'info_acp_footermanager.php');
 
-		foreach (array_keys($en_info) as $key)
+		foreach (['pt_br', 'de', 'es'] as $lang_iso)
 		{
-			$this->assertArrayHasKey(
-				$key,
-				$pt_info,
-				"Asserting that Portuguese ACP info contains key: {$key}"
-			);
+			$trans_fm = $this->load_language_file($lang_iso, 'footermanager.php');
+
+			foreach (array_keys($en_fm) as $key)
+			{
+				$this->assertArrayHasKey(
+					$key,
+					$trans_fm,
+					"Asserting that {$lang_iso} translation contains key: {$key}"
+				);
+			}
+
+			$trans_info = $this->load_language_file($lang_iso, 'info_acp_footermanager.php');
+
+			foreach (array_keys($en_info) as $key)
+			{
+				$this->assertArrayHasKey(
+					$key,
+					$trans_info,
+					"Asserting that {$lang_iso} ACP info contains key: {$key}"
+				);
+			}
 		}
 	}
 

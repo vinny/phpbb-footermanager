@@ -176,4 +176,16 @@ class listener_test extends \phpbb_test_case
 		$event = new \ArrayObject();
 		$listener->on_page_footer($event);
 	}
+
+	public function test_is_item_hidden_matches_any_selected_group()
+	{
+		$listener = $this->get_listener();
+
+		$this->assertTrue($listener->is_item_hidden([2, 7], 2, [2]));
+		$this->assertTrue($listener->is_item_hidden([2, 5, 8], 5, [8]));
+		$this->assertTrue($listener->is_item_hidden([2, 5], 5, [2]));
+		$this->assertFalse($listener->is_item_hidden([2, 7], 2, [5, 8]));
+		$this->assertFalse($listener->is_item_hidden([], 0, [2]));
+		$this->assertFalse($listener->is_item_hidden([2], 2, []));
+	}
 }

@@ -20,8 +20,8 @@ A phpBB extension that adds a customisable, responsive multi-column footer to yo
 
 ## Installation
 
-1. Download the extension archive.
-2. Copy the files into `ext/vinny/footermanager/`.
+1. Download the [latest release](https://github.com/vinny/phpbb-footermanager/releases/latest) archive.
+2. Unzip the files into `ext/vinny/footermanager/`.
 3. In your board ACP, go to **Customise** &rarr; **Manage extensions**.
 4. Find **Footer Manager** under *Disabled Extensions* and click **Enable**.
 5. Configure your footer in **Extensions** &rarr; **Footer Manager**.
