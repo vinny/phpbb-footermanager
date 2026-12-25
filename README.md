@@ -1,4 +1,8 @@
-# Footer Manager for phpBB [![Tests](https://github.com/vinny/phpbb-footermanager/actions/workflows/tests.yml/badge.svg)](https://github.com/vinny/phpbb-footermanager/actions/workflows/tests.yml)
+# Footer Manager for phpBB
+
+[![Tests](https://github.com/vinny/phpbb-footermanager/actions/workflows/tests.yml/badge.svg)](https://github.com/vinny/phpbb-footermanager/actions/workflows/tests.yml)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%205-brightgreen.svg)](https://github.com/vinny/phpbb-footermanager/actions/workflows/tests.yml)
+[![Twigcs](https://img.shields.io/badge/Twigcs-checked-brightgreen.svg)](https://github.com/vinny/phpbb-footermanager/actions/workflows/tests.yml)
 
 A phpBB extension that adds a customisable, responsive multi-column footer to your board, managed directly from the Administration Control Panel (ACP).
 
