@@ -84,46 +84,6 @@ var imageTag = false;
 		</fieldset>
 	{% endif %}
 
-	{% if S_BLOCK_PREVIEW %}
-		<fieldset>
-			<legend>{{ lang('FOOTER_LIVE_PREVIEW') }}</legend>
-			<p class="quick">{{ lang('FOOTER_PREVIEW_EXPLAIN') }}</p>
-			<div class="vfm-preview-container">
-				<div class="vfm-preview-grid{% if S_PREVIEW_CUSTOM_WIDTHS %} vfm-grid-12{% else %} vfm-cols-{{ PREVIEW_TOTAL_COLUMNS }}{% endif %}">
-					{% for pcol in loops.preview_columns %}
-						{% if pcol.IS_TARGET %}
-							<div class="vfm-preview-col-active{% if S_PREVIEW_CUSTOM_WIDTHS %} vfm-col-span-{{ pcol.SPAN }}{% endif %}">
-								<h3 class="vfm-preview-col-title">
-									<span>{{ pcol.TITLE }}</span>
-									<span class="vfm-preview-badge">{{ lang('ACTIVE') }}</span>
-								</h3>
-								<div class="vfm-preview-content">
-									{{ BLOCK_PREVIEW|raw }}
-								</div>
-							</div>
-						{% else %}
-							<div class="vfm-preview-col-ghost{% if S_PREVIEW_CUSTOM_WIDTHS %} vfm-col-span-{{ pcol.SPAN }}{% endif %}" title="{{ pcol.TITLE }} ({{ pcol.WIDTH }})">
-								<h3 class="vfm-preview-col-title">{{ pcol.TITLE }}</h3>
-								<div class="vfm-preview-ghost-lines">
-									<div class="vfm-preview-ghost-line w-80"></div>
-									<div class="vfm-preview-ghost-line w-60"></div>
-									<div class="vfm-preview-ghost-line w-90"></div>
-									<div class="vfm-preview-ghost-line w-40"></div>
-								</div>
-							</div>
-						{% endif %}
-					{% else %}
-						<div class="vfm-preview-block">
-							<div class="vfm-preview-block-content">
-								{{ BLOCK_PREVIEW|raw }}
-							</div>
-						</div>
-					{% endfor %}
-				</div>
-			</div>
-		</fieldset>
-	{% endif %}
-
 	<fieldset class="submit-buttons">
 		<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT') }}" />&nbsp;
 		<input class="button2" type="submit" id="btn_analyse_html" name="analyse" value="{{ lang('BLOCK_ANALYSE_HTML') }}"{% if S_PARSE_BBCODE %} style="display: none;"{% endif %} />&nbsp;
@@ -132,3 +92,43 @@ var imageTag = false;
 		{{ S_FORM_TOKEN }}
 	</fieldset>
 </form>
+
+{% if S_BLOCK_PREVIEW %}
+	<fieldset>
+		<legend>{{ lang('FOOTER_LIVE_PREVIEW') }}</legend>
+		<p class="quick">{{ lang('FOOTER_PREVIEW_EXPLAIN') }}</p>
+		<div class="vfm-preview-container">
+			<div class="vfm-preview-grid{% if S_PREVIEW_CUSTOM_WIDTHS %} vfm-grid-12{% else %} vfm-cols-{{ PREVIEW_TOTAL_COLUMNS }}{% endif %}">
+				{% for pcol in loops.preview_columns %}
+					{% if pcol.IS_TARGET %}
+						<div class="vfm-preview-col-active{% if S_PREVIEW_CUSTOM_WIDTHS %} vfm-col-span-{{ pcol.SPAN }}{% endif %}">
+							<h3 class="vfm-preview-col-title">
+								<span>{{ pcol.TITLE }}</span>
+								<span class="vfm-preview-badge">{{ lang('ACTIVE') }}</span>
+							</h3>
+							<div class="vfm-preview-content">
+								{{ BLOCK_PREVIEW|raw }}
+							</div>
+						</div>
+					{% else %}
+						<div class="vfm-preview-col-ghost{% if S_PREVIEW_CUSTOM_WIDTHS %} vfm-col-span-{{ pcol.SPAN }}{% endif %}" title="{{ pcol.TITLE }} ({{ pcol.WIDTH }})">
+							<h3 class="vfm-preview-col-title">{{ pcol.TITLE }}</h3>
+							<div class="vfm-preview-ghost-lines">
+								<div class="vfm-preview-ghost-line w-80"></div>
+								<div class="vfm-preview-ghost-line w-60"></div>
+								<div class="vfm-preview-ghost-line w-90"></div>
+								<div class="vfm-preview-ghost-line w-40"></div>
+							</div>
+						</div>
+					{% endif %}
+				{% else %}
+					<div class="vfm-preview-block">
+						<div class="vfm-preview-block-content">
+							{{ BLOCK_PREVIEW|raw }}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+	</fieldset>
+{% endif %}

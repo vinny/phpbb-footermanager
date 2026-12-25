@@ -747,7 +747,7 @@ class acp_controller
 				'BLOCK_ENABLED'				=> (bool) $block_data['block_enabled'],
 				'S_PARSE_BBCODE'			=> (bool) $block_data['block_parse_bbcode'],
 				'BLOCK_CONTENT'				=> $block_content_text,
-				'S_BLOCK_PREVIEW'			=> ($block_preview !== '' && $target_column_enabled),
+				'S_BLOCK_PREVIEW'			=> $block_preview !== '',
 				'BLOCK_PREVIEW'				=> $block_preview,
 				'S_BLOCK_ANALYSIS'			=> !empty($analysis_results),
 
