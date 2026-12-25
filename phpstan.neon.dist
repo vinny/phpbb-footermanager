@@ -5,3 +5,7 @@ parameters:
 		- controller
 		- event
 		- migrations
+	scanDirectories:
+		- ../../../phpbb
+		- ../../../includes
+		- ../../../vendor/symfony

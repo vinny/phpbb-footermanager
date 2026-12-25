@@ -38,41 +38,42 @@ jobs:
         run: npm test
 
   static-analysis:
-    name: Static analysis (PHPStan & TwigCS)
+    name: PHPStan & Twigcs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout phpBB
+        uses: actions/checkout@v4
+        with:
+          repository: phpbb/phpbb
+          ref: 3.3.x
+          fetch-depth: 1
+          path: phpBB3
 
-      - name: Setup PHP
+      - name: Checkout extension
+        uses: actions/checkout@v4
+        with:
+          path: phpBB3/phpBB/ext/vinny/footermanager
+
+      - name: Setup PHP with PHPStan
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+          tools: phpstan, composer:v2
           coverage: none
-          tools: composer
 
-      - name: Install PHPStan and TwigCS
-        run: |
-          mkdir -p /tmp/tools
-          composer --working-dir=/tmp/tools require --no-interaction phpstan/phpstan:^1.12 friendsoftwig/twigcs:^6.3
-
-      - name: Checkout phpBB 3.3 core for PHPStan
-        run: git clone --depth 1 --branch 3.3.x https://github.com/phpbb/phpbb.git /tmp/phpbb
+      - name: Install phpBB dependencies for PHPStan
+        working-directory: phpBB3/phpBB
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
 
       - name: Run PHPStan
-        continue-on-error: true
-        run: |
-          cat <<EOF > /tmp/phpstan-ci.neon
-          includes:
-            - ${GITHUB_WORKSPACE}/phpstan.neon.dist
-          parameters:
-            bootstrapFiles:
-              - /tmp/phpbb/phpBB/vendor/autoload.php
-            scanDirectories:
-              - /tmp/phpbb/phpBB/phpbb
-              - /tmp/phpbb/phpBB/includes
-          EOF
-          /tmp/tools/vendor/bin/phpstan analyse -c /tmp/phpstan-ci.neon --no-progress
+        working-directory: phpBB3/phpBB/ext/vinny/footermanager
+        run: phpstan analyse -c phpstan.neon.dist --no-progress --memory-limit=1G
 
-      - name: Run TwigCS
-        continue-on-error: true
-        run: /tmp/tools/vendor/bin/twigcs adm/style styles --severity error
+      - name: Install Twigcs
+        run: composer global require friendsoftwig/twigcs --no-interaction --no-progress
+
+      - name: Run Twigcs
+        working-directory: phpBB3/phpBB/ext/vinny/footermanager
+        run: |
+          export PATH="$(composer global config bin-dir --absolute):$PATH"
+          twigcs --config=.twig_cs.dist
