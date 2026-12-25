@@ -36,3 +36,43 @@ jobs:
         run: npm ci
       - name: Run JS & CSS Linters
         run: npm test
+
+  static-analysis:
+    name: Static analysis (PHPStan & TwigCS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer
+
+      - name: Install PHPStan and TwigCS
+        run: |
+          mkdir -p /tmp/tools
+          composer --working-dir=/tmp/tools require --no-interaction phpstan/phpstan:^1.12 friendsoftwig/twigcs:^6.3
+
+      - name: Checkout phpBB 3.3 core for PHPStan
+        run: git clone --depth 1 --branch 3.3.x https://github.com/phpbb/phpbb.git /tmp/phpbb
+
+      - name: Run PHPStan
+        continue-on-error: true
+        run: |
+          cat <<EOF > /tmp/phpstan-ci.neon
+          includes:
+            - ${GITHUB_WORKSPACE}/phpstan.neon.dist
+          parameters:
+            bootstrapFiles:
+              - /tmp/phpbb/phpBB/vendor/autoload.php
+            scanDirectories:
+              - /tmp/phpbb/phpBB/phpbb
+              - /tmp/phpbb/phpBB/includes
+          EOF
+          /tmp/tools/vendor/bin/phpstan analyse -c /tmp/phpstan-ci.neon --no-progress
+
+      - name: Run TwigCS
+        continue-on-error: true
+        run: /tmp/tools/vendor/bin/twigcs adm/style styles --severity error
