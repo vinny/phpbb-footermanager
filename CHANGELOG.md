@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-25
+
+### Added
+- PHPStan and TwigCS static analysis job in the GitHub Actions CI workflow.
+
+### Fixed
+- Removed `revert_schema()` from the `v101_schema` migration so deleting extension data succeeds with long blocks on PostgreSQL and MySQL.
+- Give `auto` columns the full row width when explicit widths already fill all 12 tracks (in both footer rendering and ACP preview).
+- Use a dedicated `footermanager` mode in `generate_text_for_storage()` so board posting limits (minimum characters, max links) do not break footer blocks.
+- Moved the ACP block preview outside the `<form>` element so HTML blocks containing `<form>` tags do not break submitting, and display the preview fallback when the target column is disabled.
+- Included the Bots group in the block visibility options so blocks hidden from guests can also be hidden from bots.
+- Skipped deleted column IDs when saving reordered blocks to prevent blocks from becoming orphaned.
+
+### Changed
+- Removed the unused `core.user_setup` language-loading hook and unused parameters from `listener::is_item_hidden()`.
+
 ## [1.0.1] - 2026-12-11
 
 ### Added
@@ -46,6 +62,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Strict form keys and CSRF link hash verification for all ACP administrative actions.
 - Safe DOM handling in the ACP to prevent DOM-based XSS vulnerabilities.
 
-[Unreleased]: https://github.com/vinny/phpbb-footermanager/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/vinny/phpbb-footermanager/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/vinny/phpbb-footermanager/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/vinny/phpbb-footermanager/compare/1.0.0...v1.0.1
 [1.0.0]: https://github.com/vinny/phpbb-footermanager/releases/tag/1.0.0
