@@ -916,13 +916,9 @@ class acp_controller
 		{
 			$selected = !empty($selected) ? array_map('intval', explode(',', $selected)) : [];
 		}
-		else if (is_array($selected))
-		{
-			$selected = array_map('intval', $selected);
-		}
 		else
 		{
-			$selected = [];
+			$selected = array_map('intval', $selected);
 		}
 
 		$sql = 'SELECT group_id, group_name, group_type FROM ' . GROUPS_TABLE . '

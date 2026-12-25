@@ -162,7 +162,7 @@ class listener implements EventSubscriberInterface
 			}
 			else
 			{
-				$user_groups = ($user_id > 0) ? $this->get_user_groups($user_id) : [];
+				$user_groups = $this->get_user_groups($user_id);
 				if (empty($user_groups) && $primary_group > 0)
 				{
 					$user_groups = [$primary_group];
