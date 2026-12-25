@@ -585,7 +585,7 @@ class acp_controller
 				if ($parse_bbcode)
 				{
 					$flags = OPTION_FLAG_BBCODE | OPTION_FLAG_SMILIES | OPTION_FLAG_LINKS;
-					generate_text_for_storage($storage_content, $uid, $bitfield, $flags, true, true, true);
+					generate_text_for_storage($storage_content, $uid, $bitfield, $flags, true, true, true, true, true, true, true, 'footermanager');
 				}
 
 				$block_data = [
