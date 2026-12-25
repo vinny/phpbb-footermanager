@@ -39,20 +39,4 @@ class v101_schema extends \phpbb\db\migration\migration
 			],
 		];
 	}
-
-	/**
-	 * Reverts the database schema
-	 *
-	 * @return array
-	 */
-	public function revert_schema()
-	{
-		return [
-			'change_columns' => [
-				$this->table_prefix . 'vinny_footermanager_blocks' => [
-					'block_content' => ['TEXT_UNI', ''],
-				],
-			],
-		];
-	}
 }

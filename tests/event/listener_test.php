@@ -65,26 +65,11 @@ class listener_test extends \phpbb_test_case
 	{
 		$events = listener::getSubscribedEvents();
 		$this->assertIsArray($events);
-		$this->assertArrayHasKey('core.user_setup', $events);
+		$this->assertArrayNotHasKey('core.user_setup', $events);
 		$this->assertArrayHasKey('core.page_header', $events);
 		$this->assertArrayHasKey('core.page_footer', $events);
-		$this->assertEquals('load_language_on_setup', $events['core.user_setup']);
 		$this->assertEquals('on_page_header', $events['core.page_header']);
 		$this->assertEquals('on_page_footer', $events['core.page_footer']);
-	}
-
-	public function test_load_language_on_setup()
-	{
-		$listener = $this->get_listener();
-		$event = new \ArrayObject([
-			'lang_set_ext' => [],
-		]);
-
-		$listener->load_language_on_setup($event);
-
-		$this->assertCount(1, $event['lang_set_ext']);
-		$this->assertEquals('vinny/footermanager', $event['lang_set_ext'][0]['ext_name']);
-		$this->assertEquals('footermanager', $event['lang_set_ext'][0]['lang_set']);
 	}
 
 	public function test_on_page_header_when_disabled()
@@ -181,11 +166,11 @@ class listener_test extends \phpbb_test_case
 	{
 		$listener = $this->get_listener();
 
-		$this->assertTrue($listener->is_item_hidden([2, 7], 2, [2]));
-		$this->assertTrue($listener->is_item_hidden([2, 5, 8], 5, [8]));
-		$this->assertTrue($listener->is_item_hidden([2, 5], 5, [2]));
-		$this->assertFalse($listener->is_item_hidden([2, 7], 2, [5, 8]));
-		$this->assertFalse($listener->is_item_hidden([], 0, [2]));
-		$this->assertFalse($listener->is_item_hidden([2], 2, []));
+		$this->assertTrue($listener->is_item_hidden([2, 7], [2]));
+		$this->assertTrue($listener->is_item_hidden([2, 5, 8], [8]));
+		$this->assertTrue($listener->is_item_hidden([2, 5], [2]));
+		$this->assertFalse($listener->is_item_hidden([2, 7], [5, 8]));
+		$this->assertFalse($listener->is_item_hidden([], [2]));
+		$this->assertFalse($listener->is_item_hidden([2], []));
 	}
 }

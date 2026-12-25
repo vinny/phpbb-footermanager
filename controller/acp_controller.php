@@ -244,10 +244,15 @@ class acp_controller
 				$order_cases = [];
 				$block_ids_to_update = [];
 
+				$sql = 'SELECT column_id FROM ' . $this->columns_table;
+				$result = $this->db->sql_query($sql);
+				$existing_columns = array_map('intval', array_column($this->db->sql_fetchrowset($result), 'column_id'));
+				$this->db->sql_freeresult($result);
+
 				foreach ($order_data as $col_id => $block_ids)
 				{
 					$col_id = (int) $col_id;
-					if (!is_array($block_ids))
+					if (!is_array($block_ids) || !in_array($col_id, $existing_columns, true))
 					{
 						continue;
 					}
@@ -585,7 +590,7 @@ class acp_controller
 				if ($parse_bbcode)
 				{
 					$flags = OPTION_FLAG_BBCODE | OPTION_FLAG_SMILIES | OPTION_FLAG_LINKS;
-					generate_text_for_storage($storage_content, $uid, $bitfield, $flags, true, true, true);
+					generate_text_for_storage($storage_content, $uid, $bitfield, $flags, true, true, true, true, true, true, true, 'footermanager');
 				}
 
 				$block_data = [
@@ -711,7 +716,7 @@ class acp_controller
 				if ($has_custom_width && $auto_count > 0)
 				{
 					$remaining = max(0, 12 - $total_explicit);
-					$auto_span = max(1, (int) floor($remaining / $auto_count));
+					$auto_span = max(1, (int) floor(($remaining ?: 12) / $auto_count));
 				}
 
 				$col_idx = 1;
@@ -747,7 +752,7 @@ class acp_controller
 				'BLOCK_ENABLED'				=> (bool) $block_data['block_enabled'],
 				'S_PARSE_BBCODE'			=> (bool) $block_data['block_parse_bbcode'],
 				'BLOCK_CONTENT'				=> $block_content_text,
-				'S_BLOCK_PREVIEW'			=> ($block_preview !== '' && $target_column_enabled),
+				'S_BLOCK_PREVIEW'			=> $block_preview !== '',
 				'BLOCK_PREVIEW'				=> $block_preview,
 				'S_BLOCK_ANALYSIS'			=> !empty($analysis_results),
 
@@ -911,18 +916,13 @@ class acp_controller
 		{
 			$selected = !empty($selected) ? array_map('intval', explode(',', $selected)) : [];
 		}
-		else if (is_array($selected))
+		else
 		{
 			$selected = array_map('intval', $selected);
 		}
-		else
-		{
-			$selected = [];
-		}
 
-		$sql = 'SELECT group_id, group_name, group_type FROM ' . GROUPS_TABLE . "
-			WHERE group_name <> 'BOTS'
-			ORDER BY group_name ASC";
+		$sql = 'SELECT group_id, group_name, group_type FROM ' . GROUPS_TABLE . '
+			ORDER BY group_name ASC';
 		$result = $this->db->sql_query($sql);
 		$groups = [];
 		while ($row = $this->db->sql_fetchrow($result))

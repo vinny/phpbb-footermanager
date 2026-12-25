@@ -1,0 +1,11 @@
+parameters:
+	level: 5
+	paths:
+		- acp
+		- controller
+		- event
+		- migrations
+	scanDirectories:
+		- ../../../phpbb
+		- ../../../includes
+		- ../../../vendor/symfony
