@@ -60,25 +60,9 @@ class listener implements EventSubscriberInterface
 	public static function getSubscribedEvents()
 	{
 		return [
-			'core.user_setup'	=> 'load_language_on_setup',
 			'core.page_header'	=> 'on_page_header',
 			'core.page_footer'	=> 'on_page_footer',
 		];
-	}
-
-	/**
-	 * Load language file
-	 *
-	 * @param \phpbb\event\data $event The event object
-	 */
-	public function load_language_on_setup($event)
-	{
-		$lang_set_ext = $event['lang_set_ext'];
-		$lang_set_ext[] = [
-			'ext_name' => 'vinny/footermanager',
-			'lang_set' => 'footermanager',
-		];
-		$event['lang_set_ext'] = $lang_set_ext;
 	}
 
 	/**
@@ -193,7 +177,7 @@ class listener implements EventSubscriberInterface
 			if ($has_group_restrictions && !empty($block['block_hide_groups']))
 			{
 				$hidden_groups = array_map('intval', explode(',', $block['block_hide_groups']));
-				if ($this->is_item_hidden($user_groups, $primary_group, $hidden_groups))
+				if ($this->is_item_hidden($user_groups, $hidden_groups))
 				{
 					continue;
 				}
@@ -365,12 +349,10 @@ class listener implements EventSubscriberInterface
 	 * Check if an item is hidden for a user based on groups.
 	 *
 	 * @param array $user_groups User's group IDs
-	 * @param int $primary_group User's primary group ID
 	 * @param array $hidden_groups Group IDs that should NOT see the item
-	 * @param array $base_groups Base group IDs (REGISTERED, REGISTERED_COPPA)
 	 * @return bool True if item should be hidden, false if visible
 	 */
-	public function is_item_hidden(array $user_groups, $primary_group, array $hidden_groups, array $base_groups = [2, 3])
+	public function is_item_hidden(array $user_groups, array $hidden_groups)
 	{
 		return !empty(array_intersect($user_groups, $hidden_groups));
 	}
