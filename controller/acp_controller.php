@@ -920,9 +920,8 @@ class acp_controller
 			$selected = [];
 		}
 
-		$sql = 'SELECT group_id, group_name, group_type FROM ' . GROUPS_TABLE . "
-			WHERE group_name <> 'BOTS'
-			ORDER BY group_name ASC";
+		$sql = 'SELECT group_id, group_name, group_type FROM ' . GROUPS_TABLE . '
+			ORDER BY group_name ASC';
 		$result = $this->db->sql_query($sql);
 		$groups = [];
 		while ($row = $this->db->sql_fetchrow($result))
