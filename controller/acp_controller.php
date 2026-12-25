@@ -711,7 +711,7 @@ class acp_controller
 				if ($has_custom_width && $auto_count > 0)
 				{
 					$remaining = max(0, 12 - $total_explicit);
-					$auto_span = max(1, (int) floor($remaining / $auto_count));
+					$auto_span = max(1, (int) floor(($remaining ?: 12) / $auto_count));
 				}
 
 				$col_idx = 1;

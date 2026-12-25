@@ -250,7 +250,7 @@ class listener implements EventSubscriberInterface
 		if ($has_custom_width && $auto_count > 0)
 		{
 			$remaining = max(0, 12 - $total_explicit_span);
-			$auto_span = max(1, (int) floor($remaining / $auto_count));
+			$auto_span = max(1, (int) floor(($remaining ?: 12) / $auto_count));
 		}
 
 		foreach ($visible_columns as $vc)
