@@ -244,10 +244,15 @@ class acp_controller
 				$order_cases = [];
 				$block_ids_to_update = [];
 
+				$sql = 'SELECT column_id FROM ' . $this->columns_table;
+				$result = $this->db->sql_query($sql);
+				$existing_columns = array_map('intval', array_column($this->db->sql_fetchrowset($result), 'column_id'));
+				$this->db->sql_freeresult($result);
+
 				foreach ($order_data as $col_id => $block_ids)
 				{
 					$col_id = (int) $col_id;
-					if (!is_array($block_ids))
+					if (!is_array($block_ids) || !in_array($col_id, $existing_columns, true))
 					{
 						continue;
 					}
