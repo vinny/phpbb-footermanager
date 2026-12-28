@@ -5,7 +5,7 @@
  *
  * @copyright (c) 2026 Vinny <https://github.com/vinny>
  * @license GNU General Public License, version 2 (GPL-2.0)
- * @translation by raspifun.de for FM version 1.0.1 (12/2026)
+ * @German translation by raspifun.de for FM version 1.0.2 (12/2026)
  *
  */
 
