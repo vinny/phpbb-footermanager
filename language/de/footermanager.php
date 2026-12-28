@@ -5,7 +5,7 @@
  *
  * @copyright (c) 2026 Vinny <https://github.com/vinny>
  * @license GNU General Public License, version 2 (GPL-2.0)
- * @translation by raspifun.de for FM version 1.0.1 (12/2026)
+ * @German translation by raspifun.de for FM version 1.0.2 (12/2026)
  *
  */
 
@@ -36,7 +36,7 @@ $lang = array_merge($lang, [
 	'FOOTER_COLUMN_TITLE'					=> 'Spaltentitel',
 	'FOOTER_COLUMN_TITLE_EXPLAIN'			=> 'Über der Spalte angezeigter Titel.',
 	'FOOTER_COLUMN_WIDTH'					=> 'Spaltenbreite',
-	'FOOTER_COLUMN_WIDTH_EXPLAIN'			=> 'Spaltenbreite festlegen, sodass sich die Spalten eine Zeile bis 100 % teilen. „Auto“ füllt den verbleibenden Platz (oder eine ganze Zeile, wenn feste Breiten bereits 100 % ergeben).',
+	'FOOTER_COLUMN_WIDTH_EXPLAIN'			=> 'Spaltenbreite so festlegen, dass die Spalten gemeinsam bis zu 100% einer Zeile einnehmen. Auto wählen, um den verbleibenden Platz auszufüllen (oder eine vollständige Zeile, falls diese bereits durch feste Breiten zu 100% belegt ist).',
 	'FOOTER_WIDTH_AUTO'						=> 'Auto (gleiche Aufteilung)',
 	'FOOTER_WIDTH_1_4'						=> '1/4 (25%)',
 	'FOOTER_WIDTH_1_3'						=> '1/3 (33%)',
